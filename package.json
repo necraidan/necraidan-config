@@ -1,0 +1,40 @@
+{
+  "name": "necraidan-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Monorepo de configuration partagée @necraidan (ESLint, Prettier, utils)",
+  "license": "MIT",
+  "author": "necraidan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/necraidan/necraidan-config.git"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "clean": "tsc --build --clean",
+    "lint": "eslint .",
+    "typecheck": "tsc --build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "echo \"(no tests yet)\"",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "npm run build && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.31.0",
+    "@necraidan/eslint-config": "*",
+    "@necraidan/prettier-config": "*",
+    "@types/node": "^25.9.3",
+    "eslint": "^10.5.0",
+    "prettier": "^3.8.4",
+    "typescript": "^6.0.3"
+  }
+}

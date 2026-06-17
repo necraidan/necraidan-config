@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # npm dependencies across the workspace root and every package.
+  - package-ecosystem: npm
+    directories:
+      - '/'
+      - '/packages/*'
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # One PR per week for all non-major bumps to keep noise low.
+      non-major:
+        update-types:
+          - minor
+          - patch
+
+  # Keep GitHub Actions in the workflows up to date.
+  - package-ecosystem: github-actions
+    directory: '/'
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'

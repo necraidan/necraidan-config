@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+# One release run at a time.
+concurrency: release-${{ github.ref }}
+
+permissions: {}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # push the Version Packages PR / tags
+      pull-requests: write # open the Version Packages PR
+      id-token: write # npm provenance via OIDC / Trusted Publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+      - run: npm run build
+
+      # OIDC publishing / provenance need a recent npm (>= 11.5.1).
+      - name: Ensure recent npm
+        run: npm install -g npm@latest
+
+      # Phase 1: when changesets exist on main, open/refresh the "Version Packages" PR.
+      - name: Create Version Packages PR
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          version: npm run version-packages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Phase 2: once that PR is merged (no pending changesets), publish directly.
+      # A direct `changeset publish` step avoids the scoped-package OIDC E404
+      # seen when publishing through changesets/action (npm/cli#8976).
+      - name: Publish to npm
+        if: steps.changesets.outputs.hasChangesets == 'false'
+        run: npx changeset publish
+        env:
+          # Trusted Publishing (OIDC): no token needed once configured on npmjs.com.
+          # Before the Trusted Publisher is set up, replace "" with ${{ secrets.NPM_TOKEN }}.
+          NODE_AUTH_TOKEN: ''
+          NPM_CONFIG_PROVENANCE: true
