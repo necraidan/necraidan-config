@@ -48,11 +48,11 @@
   },
   "dependencies": {
     "@eslint/js": "^10.0.1",
-    "@vitest/eslint-plugin": "^1.6.20",
+    "@vitest/eslint-plugin": "^1.6.21",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-jsdoc": "^63.0.5",
-    "globals": "^17.6.0",
-    "typescript-eslint": "^8.61.1"
+    "eslint-plugin-jsdoc": "^63.0.12",
+    "globals": "^17.7.0",
+    "typescript-eslint": "^8.63.0"
   },
   "peerDependencies": {
     "eslint": ">=10.0.0",
