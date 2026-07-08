@@ -32,7 +32,7 @@
     "@changesets/cli": "^2.31.0",
     "@necraidan/eslint-config": "*",
     "@necraidan/prettier-config": "*",
-    "@types/node": "^25.9.3",
+    "@types/node": "^26.1.0",
     "eslint": "^10.5.0",
     "prettier": "^3.8.4",
     "typescript": "^6.0.3"
