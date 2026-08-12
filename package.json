@@ -29,12 +29,12 @@
     "release": "npm run build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
+    "@changesets/cli": "^2.31.1",
     "@necraidan/eslint-config": "*",
     "@necraidan/prettier-config": "*",
     "@types/node": "^25.9.3",
-    "eslint": "^10.5.0",
-    "prettier": "^3.8.4",
+    "eslint": "^10.8.1",
+    "prettier": "^3.9.6",
     "typescript": "^6.0.3"
   }
 }
