@@ -17,8 +17,8 @@ jobs:
       pull-requests: write # open the Version Packages PR
       id-token: write # npm provenance via OIDC / Trusted Publishing
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -34,7 +34,7 @@ jobs:
       # Phase 1: when changesets exist on main, open/refresh the "Version Packages" PR.
       - name: Create Version Packages PR
         id: changesets
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
           version: npm run version-packages
         env:
